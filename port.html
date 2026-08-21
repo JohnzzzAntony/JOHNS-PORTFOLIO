@@ -1,0 +1,3368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Johns Antony — Senior Web &amp; Shopify Developer | E-Commerce &amp; Full-Stack Engineer</title>
+    <meta name="description"
+        content="Johns Antony — Senior Web Developer, Shopify Specialist, Full-Stack Python Engineer &amp; E-Commerce Operations Lead in Dubai, UAE. Builder of KarjiStore.com (12,000+ SKUs), Daima.ae, TouchofOud.com, AtelierPerfumery.com, and custom enterprise web apps.">
+    
+    <!-- Premium Google Fonts: Plus Jakarta Sans (Modern UI) + Outfit (Headings) + JetBrains Mono (Tech Metadata) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ============ DESIGN TOKENS & PALETTE ============ */
+        :root {
+            --bg-base: #0B0C10;
+            --bg-surface: #12141C;
+            --bg-card: #181A24;
+            --bg-card-hover: #202433;
+            --text-main: #F3F4F6;
+            --text-secondary: #9CA3AF;
+            --text-muted: #6B7280;
+            
+            --accent-primary: #FF5722;
+            --accent-glow: rgba(255, 87, 34, 0.25);
+            --accent-gold: #D4AF37;
+            --accent-cyan: #06B6D4;
+            --accent-emerald: #10B981;
+
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 87, 34, 0.4);
+            --border-focus: #FF5722;
+
+            --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            --pad-x: clamp(1.5rem, 5vw, 5rem);
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-full: 9999px;
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ============ BASE RESET ============ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: auto;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-size: 15px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--accent-primary);
+            color: #FFF;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        button {
+            font: inherit;
+            color: inherit;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 3px;
+        }
+
+        .has-cursor,
+        .has-cursor * {
+            cursor: none !important;
+        }
+
+        /* ============ CUSTOM CURSOR ============ */
+        .cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 6px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 36px;
+            height: 36px;
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transition: border-color .3s, transform .2s ease-out;
+        }
+
+        .cursor-view {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 80px;
+            height: 80px;
+            background: var(--accent-primary);
+            color: #FFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: .65rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            pointer-events: none;
+            z-index: 10000;
+            transform: scale(0);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        /* Ambient subtle grain overlay */
+        .noise {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9990;
+            opacity: .025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* ============ PRELOADER ============ */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background: #07080B;
+            color: var(--text-main);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: var(--pad-x);
+        }
+
+        .pre-top {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: .72rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .pre-name {
+            font-family: var(--font-display);
+            font-size: clamp(2.8rem, 9vw, 8rem);
+            font-weight: 800;
+            line-height: .95;
+            letter-spacing: -.03em;
+            overflow: hidden;
+            display: flex;
+            color: #FFF;
+        }
+
+        .pre-name .ch {
+            display: inline-block;
+        }
+
+        .pre-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 2rem;
+        }
+
+        .pre-count {
+            font-family: var(--font-mono);
+            font-size: clamp(2.2rem, 6vw, 5rem);
+            font-weight: 700;
+            color: var(--accent-primary);
+            line-height: 1;
+        }
+
+        .pre-bar {
+            flex: 1;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+            margin-bottom: .8rem;
+            overflow: hidden;
+        }
+
+        .pre-bar span {
+            position: absolute;
+            inset: 0;
+            background: var(--accent-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+
+        /* ============ SITE NAVIGATION ============ */
+        .site-head {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem var(--pad-x);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(11, 12, 16, 0.75);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: transform .4s ease;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -.02em;
+            display: flex;
+            align-items: center;
+            gap: .35rem;
+        }
+
+        .logo em {
+            font-style: normal;
+            color: var(--accent-primary);
+        }
+
+        .head-meta {
+            font-family: var(--font-mono);
+            font-size: .72rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+            color: var(--text-secondary);
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            color: var(--accent-emerald);
+            font-weight: 600;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--accent-emerald);
+            border-radius: 50%;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .4; transform: scale(1.3); }
+        }
+
+        .menu-btn {
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+            font-family: var(--font-mono);
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            padding: .45rem .95rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .menu-btn:hover {
+            border-color: var(--accent-primary);
+            background: rgba(255, 87, 34, 0.1);
+        }
+
+        .menu-ic {
+            width: 14px;
+            height: 9px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-ic i {
+            display: block;
+            width: 100%;
+            height: 1.5px;
+            background: currentColor;
+            transition: transform .3s, opacity .3s;
+        }
+
+        .menu-btn.open .menu-ic i:first-child {
+            transform: translateY(3.7px) rotate(45deg);
+        }
+
+        .menu-btn.open .menu-ic i:last-child {
+            transform: translateY(-3.7px) rotate(-45deg);
+        }
+
+        /* ============ FULLSCREEN MENU OVERLAY ============ */
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 8, 11, 0.97);
+            backdrop-filter: blur(24px);
+            color: var(--text-main);
+            z-index: 999;
+            padding: calc(var(--pad-x) * 1.5) var(--pad-x) var(--pad-x);
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            align-items: center;
+            visibility: hidden;
+        }
+
+        .menu-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .m-link {
+            display: flex;
+            align-items: baseline;
+            gap: 1.5rem;
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4.8vw, 4.2rem);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -.02em;
+            overflow: hidden;
+            color: var(--text-secondary);
+            transition: color .3s, transform .3s;
+        }
+
+        .m-link:hover {
+            color: #FFF;
+            transform: translateX(1rem);
+        }
+
+        .m-link:hover .m-idx {
+            color: var(--accent-primary);
+        }
+
+        .m-idx {
+            font-family: var(--font-mono);
+            font-size: .85rem;
+            color: var(--text-muted);
+            transition: color .3s;
+        }
+
+        .menu-side {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            border-left: 1px solid var(--border-subtle);
+            padding-left: clamp(2rem, 5vw, 5rem);
+        }
+
+        .menu-side .h {
+            font-family: var(--font-mono);
+            font-size: .68rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: .6rem;
+        }
+
+        .menu-side a {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            transition: color .3s;
+        }
+
+        .menu-side a:hover {
+            color: var(--accent-primary);
+        }
+
+        .m-soc {
+            display: flex;
+            flex-direction: column;
+            gap: .5rem;
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero {
+            min-height: 100vh;
+            padding: calc(var(--pad-x) + 4.5rem) var(--pad-x) var(--pad-x);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            background: radial-gradient(circle at 80% 20%, rgba(255, 87, 34, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 10% 80%, rgba(6, 182, 212, 0.05) 0%, transparent 40%);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: .75rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .hero-main {
+            position: relative;
+            margin: 2.5rem 0;
+            display: grid;
+            grid-template-columns: 1.35fr .85fr;
+            align-items: center;
+            gap: 3.5rem;
+        }
+
+        .hero-title-wrap {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-overline {
+            font-family: var(--font-mono);
+            font-size: .78rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-name {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(3.2rem, 7.5vw, 6.8rem);
+            line-height: .95;
+            letter-spacing: -.04em;
+            display: flex;
+            cursor: pointer;
+            user-select: none;
+            color: #FFF;
+        }
+
+        .hero-name .ch {
+            display: inline-block;
+            perspective: 700px;
+        }
+
+        .hero-name .in {
+            display: inline-block;
+            transform-origin: 50% 50%;
+            will-change: transform;
+        }
+
+        .hero-name:hover .in {
+            color: var(--accent-primary);
+            transition: color .3s;
+        }
+
+        .hero-role-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.25rem, 2.4vw, 2rem);
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-top: 1rem;
+            line-height: 1.35;
+            letter-spacing: -.01em;
+        }
+
+        .hero-role-title b {
+            color: #FFF;
+            font-weight: 600;
+        }
+
+        .hero-tags-pill {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+            margin-top: 1.8rem;
+        }
+
+        .hero-pill {
+            font-family: var(--font-mono);
+            font-size: .68rem;
+            font-weight: 500;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            padding: .4rem .85rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-full);
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .hero-pill:hover {
+            border-color: var(--border-hover);
+            color: #FFF;
+        }
+
+        .hero-pill.highlight {
+            background: rgba(255, 87, 34, 0.12);
+            border-color: var(--accent-primary);
+            color: #FF7A50;
+            font-weight: 600;
+        }
+
+        .hero-fig {
+            position: relative;
+            z-index: 1;
+            max-width: 380px;
+            justify-self: end;
+        }
+
+        .hero-fig .img-reveal {
+            background: var(--bg-surface);
+            padding: .85rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: transform .4s ease, border-color .4s ease;
+        }
+
+        .hero-fig:hover .img-reveal {
+            transform: translateY(-4px);
+            border-color: var(--border-hover);
+        }
+
+        .hero-fig img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+        }
+
+        .hero-fig figcaption {
+            font-family: var(--font-mono);
+            font-size: .65rem;
+            letter-spacing: .1em;
+            color: var(--text-muted);
+            margin-top: .75rem;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .hero-foot {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: flex-end;
+            gap: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .scroll-cue {
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+            font-family: var(--font-mono);
+            font-size: .72rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .scroll-cue svg {
+            width: 16px;
+            height: 16px;
+            color: var(--accent-primary);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(5px); }
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 64ch;
+            line-height: 1.7;
+        }
+
+        .hero-desc b {
+            color: #FFF;
+            font-weight: 600;
+        }
+
+        .hero-coords {
+            font-family: var(--font-mono);
+            font-size: .72rem;
+            letter-spacing: .1em;
+            color: var(--text-muted);
+            text-align: right;
+            line-height: 1.6;
+        }
+
+        /* ============ KEY METRICS STATS BAR ============ */
+        .metrics-bar {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1.5rem;
+            padding: 2.2rem var(--pad-x);
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .metric-item {
+            display: flex;
+            flex-direction: column;
+            gap: .3rem;
+        }
+
+        .metric-num {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+            font-weight: 800;
+            color: #FFF;
+            line-height: 1;
+            letter-spacing: -.02em;
+        }
+
+        .metric-num span {
+            color: var(--accent-primary);
+        }
+
+        .metric-lbl {
+            font-family: var(--font-mono);
+            font-size: .64rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        /* ============ MARQUEE TICKER ============ */
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 1.1rem 0;
+            background: #08090C;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .marquee-track {
+            display: inline-flex;
+            align-items: center;
+            will-change: transform;
+        }
+
+        .mq-chunk {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .mq-item {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            padding: 0 1.8rem;
+            color: var(--text-secondary);
+        }
+
+        .mq-star {
+            width: 12px;
+            height: 12px;
+            color: var(--accent-primary);
+            opacity: .9;
+        }
+
+        /* ============ SECTION CONTAINERS & HEADERS ============ */
+        section {
+            padding: clamp(4.5rem, 8vw, 8.5rem) var(--pad-x);
+            position: relative;
+        }
+
+        .sec-head {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: clamp(2rem, 4vw, 3.5rem);
+        }
+
+        .sec-label {
+            font-family: var(--font-mono);
+            font-size: .78rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            white-space: nowrap;
+        }
+
+        .sec-label i {
+            font-style: normal;
+            opacity: .6;
+        }
+
+        .sec-line {
+            flex: 1;
+            height: 1px;
+            background: var(--border-subtle);
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+
+        .sec-hint {
+            font-family: var(--font-mono);
+            font-size: .68rem;
+            letter-spacing: .1em;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* Project Category Filter Pills */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .65rem;
+            margin-bottom: 2.8rem;
+        }
+
+        .filter-btn {
+            font-family: var(--font-mono);
+            font-size: .7rem;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            padding: .5rem 1.15rem;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent-primary);
+            color: #FFF;
+            border-color: var(--accent-primary);
+            box-shadow: 0 4px 14px var(--accent-glow);
+        }
+
+        /* ============ WORK ROWS ============ */
+        .works-list {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .work-row {
+            display: grid;
+            grid-template-columns: 3.2rem 1.6fr 1.4fr .8fr 3rem;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 2rem .5rem;
+            border-bottom: 1px solid var(--border-subtle);
+            cursor: pointer;
+            transition: background .3s, padding-left .4s cubic-bezier(.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .work-row:hover {
+            background: rgba(255, 87, 34, 0.04);
+            padding-left: 1.25rem;
+        }
+
+        .w-idx {
+            font-family: var(--font-mono);
+            font-size: .8rem;
+            color: var(--accent-primary);
+            font-weight: 700;
+        }
+
+        .w-title-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: .25rem;
+        }
+
+        .w-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.4rem, 2.4vw, 2.2rem);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -.02em;
+            color: #FFF;
+            transition: color .3s;
+        }
+
+        .work-row:hover .w-title {
+            color: var(--accent-primary);
+        }
+
+        .w-client {
+            font-family: var(--font-mono);
+            font-size: .68rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+        }
+
+        .w-badge-tag {
+            background: rgba(255, 87, 34, 0.15);
+            color: #FF7A50;
+            padding: .15rem .5rem;
+            border-radius: 4px;
+            font-weight: 700;
+            border: 1px solid rgba(255, 87, 34, 0.3);
+        }
+
+        .w-cat {
+            font-size: .95rem;
+            color: var(--text-secondary);
+        }
+
+        .w-year {
+            font-family: var(--font-mono);
+            font-size: .75rem;
+            letter-spacing: .08em;
+            color: var(--text-muted);
+        }
+
+        .w-arrow {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: transform .4s cubic-bezier(.16, 1, 0.3, 1), color .3s;
+        }
+
+        .work-row:hover .w-arrow {
+            transform: translate(5px, -5px);
+            color: var(--accent-primary);
+        }
+
+        .w-thumb {
+            display: none;
+        }
+
+        /* Floating Work Preview */
+        .work-preview {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 390px;
+            aspect-ratio: 16/10;
+            pointer-events: none;
+            z-index: 100;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .work-preview img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity .35s ease;
+        }
+
+        .work-preview img.active {
+            opacity: 1;
+        }
+
+        .wp-cap {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: .75rem 1rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: #FFF;
+            font-family: var(--font-mono);
+            font-size: .65rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        /* ============ ABOUT SECTION ============ */
+        .about-statement {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+            font-weight: 600;
+            line-height: 1.3;
+            letter-spacing: -.02em;
+            margin-bottom: 3.5rem;
+            max-width: 32ch;
+            color: #FFF;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: .85fr 1.35fr;
+            gap: clamp(2.5rem, 6vw, 6rem);
+            align-items: start;
+        }
+
+        .about-fig {
+            position: sticky;
+            top: 6rem;
+        }
+
+        .about-fig .img-reveal {
+            border: 1px solid var(--border-subtle);
+            padding: .85rem;
+            background: var(--bg-surface);
+            border-radius: var(--radius-md);
+        }
+
+        .about-fig img {
+            width: 100%;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+        }
+
+        .about-fig figcaption {
+            font-family: var(--font-mono);
+            font-size: .65rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: .75rem;
+        }
+
+        .about-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 1.6rem;
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+
+        .about-copy b {
+            color: #FFF;
+            font-weight: 600;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .stat b {
+            display: block;
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1;
+            color: #FFF;
+            font-weight: 800;
+            margin-bottom: .4rem;
+            letter-spacing: -.02em;
+        }
+
+        .stat span {
+            font-family: var(--font-mono);
+            font-size: .68rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .experience-timeline {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+        }
+
+        .exp-card {
+            padding: 1.6rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        .exp-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+        }
+
+        .exp-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: .4rem;
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+
+        .exp-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #FFF;
+            letter-spacing: -.01em;
+        }
+
+        .exp-period {
+            font-family: var(--font-mono);
+            font-size: .7rem;
+            letter-spacing: .1em;
+            color: var(--accent-primary);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .exp-company {
+            font-family: var(--font-mono);
+            font-size: .75rem;
+            letter-spacing: .08em;
+            color: var(--text-muted);
+            margin-bottom: .8rem;
+            text-transform: uppercase;
+        }
+
+        .exp-desc {
+            font-size: .92rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* ============ CAPABILITIES ACCORDION ============ */
+        .cap-intro {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+            font-weight: 600;
+            line-height: 1.3;
+            max-width: 36ch;
+            margin-bottom: 3.5rem;
+            color: #FFF;
+            letter-spacing: -.02em;
+        }
+
+        .acc-item {
+            border-top: 1px solid var(--border-subtle);
+            transition: background .3s;
+        }
+
+        .acc-item:last-child {
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .acc-head {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 3.2rem 1fr auto;
+            align-items: center;
+            padding: 2rem 0;
+            text-align: left;
+        }
+
+        .a-idx {
+            font-family: var(--font-mono);
+            font-size: .8rem;
+            color: var(--accent-primary);
+            font-weight: 700;
+        }
+
+        .acc-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.35rem, 2.6vw, 2.1rem);
+            font-weight: 700;
+            letter-spacing: -.02em;
+            color: #FFF;
+            transition: color .3s, transform .3s;
+        }
+
+        .acc-head:hover .acc-title {
+            color: var(--accent-primary);
+            transform: translateX(.5rem);
+        }
+
+        .acc-icon {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: transform .4s ease, border-color .3s;
+        }
+
+        .acc-icon::before,
+        .acc-icon::after {
+            content: '';
+            position: absolute;
+            background: currentColor;
+            transition: transform .3s;
+        }
+
+        .acc-icon::before {
+            width: 12px;
+            height: 1.5px;
+        }
+
+        .acc-icon::after {
+            width: 1.5px;
+            height: 12px;
+        }
+
+        .acc-item.open .acc-icon {
+            transform: rotate(45deg);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .acc-body {
+            height: 0;
+            overflow: hidden;
+        }
+
+        .acc-body-in {
+            padding: 0 0 2.5rem 3.2rem;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 3rem;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.75;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .55rem;
+            align-content: flex-start;
+        }
+
+        .tag {
+            font-family: var(--font-mono);
+            font-size: .68rem;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            padding: .4rem .85rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-full);
+            color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.04);
+            transition: var(--transition);
+        }
+
+        .tag:hover {
+            border-color: var(--accent-primary);
+            color: #FFF;
+        }
+
+        /* ============ TECH ECOSYSTEM BENTO ============ */
+        .skills-bento {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .bento-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+
+        .bento-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .bento-num {
+            font-family: var(--font-mono);
+            font-size: .72rem;
+            color: var(--accent-primary);
+            font-weight: 700;
+            letter-spacing: .1em;
+            margin-bottom: 1.2rem;
+        }
+
+        .bento-title {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #FFF;
+            margin-bottom: .8rem;
+            line-height: 1.2;
+            letter-spacing: -.01em;
+        }
+
+        .bento-desc {
+            font-size: .92rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: 1.5rem;
+        }
+
+        .bento-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .45rem;
+        }
+
+        .bento-tag {
+            font-family: var(--font-mono);
+            font-size: .65rem;
+            letter-spacing: .06em;
+            padding: .35rem .7rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            color: var(--text-secondary);
+        }
+
+        /* ============ FOOTER / CONTACT ============ */
+        footer {
+            background: #07080B;
+            padding: clamp(4.5rem, 8vw, 8rem) var(--pad-x) 2.5rem;
+            position: relative;
+            border-top: 1px solid var(--border-subtle);
+            overflow: hidden;
+        }
+
+        .f-main {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 4.5rem;
+        }
+
+        .f-kicker {
+            font-family: var(--font-mono);
+            font-size: .78rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .f-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 9vw, 8rem);
+            font-weight: 800;
+            line-height: .95;
+            letter-spacing: -.04em;
+            color: #FFF;
+        }
+
+        .f-title em {
+            font-style: normal;
+            color: var(--accent-primary);
+        }
+
+        .f-contact-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            padding: 2.8rem 0;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 3rem;
+        }
+
+        .f-card .h {
+            font-family: var(--font-mono);
+            font-size: .68rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: .75rem;
+        }
+
+        .f-val {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #FFF;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .f-val:hover {
+            color: var(--accent-primary);
+        }
+
+        .copy-btn {
+            font-family: var(--font-mono);
+            font-size: .64rem;
+            letter-spacing: .08em;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            padding: .35rem .75rem;
+            border: 1px solid rgba(255, 87, 34, 0.4);
+            border-radius: var(--radius-sm);
+            margin-top: .6rem;
+            transition: var(--transition);
+            background: rgba(255, 87, 34, 0.05);
+        }
+
+        .copy-btn:hover {
+            background: var(--accent-primary);
+            color: #FFF;
+        }
+
+        .f-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: .72rem;
+            letter-spacing: .08em;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .to-top {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            color: var(--text-secondary);
+            transition: color .3s;
+        }
+
+        .to-top:hover {
+            color: var(--accent-primary);
+        }
+
+        .to-top svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        /* ============ CASE STUDY DETAIL MODAL ============ */
+        .pmodal {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            visibility: hidden;
+            pointer-events: none;
+            transition: visibility 0.4s ease;
+        }
+
+        .pmodal.on {
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .pmodal-scrim {
+            position: absolute;
+            inset: 0;
+            background: rgba(5, 6, 8, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            cursor: pointer;
+        }
+
+        .pmodal.on .pmodal-scrim {
+            opacity: 1;
+        }
+
+        .pmodal-sheet {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            height: 92vh;
+            max-height: 92vh;
+            background: #12141C;
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-bottom: none;
+            border-top-left-radius: var(--radius-lg);
+            border-top-right-radius: var(--radius-lg);
+            z-index: 10;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transform: translateY(105%);
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 -25px 60px rgba(0, 0, 0, 0.9);
+        }
+
+        .pmodal.on .pmodal-sheet {
+            transform: translateY(0);
+        }
+
+        /* Top Sticky Modal Bar */
+        .pm-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 2rem;
+            background: rgba(18, 20, 28, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            z-index: 20;
+            gap: 1.5rem;
+        }
+
+        .pm-top-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 0;
+        }
+
+        .pm-top-title {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #FFF;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .pm-top-actions {
+            display: flex;
+            align-items: center;
+            gap: .85rem;
+            flex-shrink: 0;
+        }
+
+        .pm-close-btn {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            font-family: var(--font-mono);
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            padding: .5rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            border-radius: var(--radius-full);
+            transition: var(--transition);
+        }
+
+        .pm-close-btn:hover {
+            background: var(--accent-primary);
+            color: #FFF;
+            border-color: var(--accent-primary);
+        }
+
+        .pm-close-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .pmodal-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2.5rem clamp(1.5rem, 4vw, 3.5rem) 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            scroll-behavior: smooth;
+        }
+
+        .pm-head {
+            display: flex;
+            flex-direction: column;
+            gap: .5rem;
+            max-width: 980px;
+        }
+
+        .pm-index {
+            font-family: var(--font-mono);
+            font-size: .8rem;
+            color: var(--accent-primary);
+            font-weight: 700;
+            letter-spacing: .1em;
+        }
+
+        .pm-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4.5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -.03em;
+            color: #FFF;
+        }
+
+        .pm-cat {
+            font-family: var(--font-mono);
+            font-size: .82rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .pm-meta {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            padding: 1.6rem 0;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .pm-meta div span {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: .65rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: .4rem;
+        }
+
+        .pm-meta div b {
+            font-size: .95rem;
+            font-weight: 600;
+            color: #FFF;
+            line-height: 1.35;
+            display: block;
+        }
+
+        .pm-hero-media {
+            width: 100%;
+            background: #0B0C10;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-height: 540px;
+        }
+
+        .pm-hero-media img {
+            width: 100%;
+            height: 100%;
+            max-height: 540px;
+            object-fit: contain;
+            background: #0B0C10;
+        }
+
+        .pm-body {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 3rem;
+            font-size: 1.02rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .pm-body b, .pm-body strong {
+            color: #FFF;
+        }
+
+        .pm-highlights-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .pm-hl-title {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #FFF;
+            letter-spacing: -.01em;
+        }
+
+        .pm-hl-list {
+            display: flex;
+            flex-direction: column;
+            gap: .75rem;
+            font-size: .9rem;
+            color: var(--text-secondary);
+        }
+
+        .pm-hl-list li {
+            position: relative;
+            padding-left: 1.3rem;
+            line-height: 1.6;
+        }
+
+        .pm-hl-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+            font-weight: 700;
+        }
+
+        .pm-live-link {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            font-family: var(--font-mono);
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: #FFF;
+            background: var(--accent-primary);
+            padding: .85rem 1.6rem;
+            border-radius: var(--radius-full);
+            margin-top: 1.5rem;
+            box-shadow: 0 8px 24px var(--accent-glow);
+            transition: var(--transition);
+        }
+
+        .pm-live-link:hover {
+            transform: translateY(-2px);
+            background: #E64A19;
+        }
+
+        .pm-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+        }
+
+        .pm-gallery figure {
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card);
+            padding: .85rem;
+            border-radius: var(--radius-md);
+        }
+
+        .pm-gallery img {
+            width: 100%;
+            aspect-ratio: 16/10;
+            object-fit: contain;
+            background: #0B0C10;
+            border-radius: var(--radius-sm);
+        }
+
+        .pm-gallery figcaption {
+            font-family: var(--font-mono);
+            font-size: .65rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: .75rem;
+        }
+
+        .pm-next {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2.2rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .pm-next:hover {
+            border-color: var(--accent-primary);
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+
+        .pm-next-title {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #FFF;
+            transition: color .3s;
+        }
+
+        .pm-next:hover .pm-next-title {
+            color: var(--accent-primary);
+        }
+
+        .pm-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .pm-gallery figure {
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card);
+            padding: .85rem;
+            border-radius: var(--radius-md);
+        }
+
+        .pm-gallery img {
+            width: 100%;
+            aspect-ratio: 16/10;
+            object-fit: contain;
+            background: #0C0E14;
+            border-radius: var(--radius-sm);
+        }
+
+        .pm-gallery figcaption {
+            font-family: var(--font-mono);
+            font-size: .64rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: .7rem;
+        }
+
+        .pm-next {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--border-subtle);
+            cursor: pointer;
+            transition: padding-left .3s;
+        }
+
+        .pm-next:hover {
+            padding-left: 1.5rem;
+        }
+
+        .pm-next-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+            font-weight: 700;
+            color: #FFF;
+            transition: color .3s;
+        }
+
+        .pm-next:hover .pm-next-title {
+            color: var(--accent-primary);
+        }
+
+        /* ============ TOAST NOTIFICATION ============ */
+        .toast {
+            position: fixed;
+            bottom: 2.5rem;
+            left: 50%;
+            z-index: 3000;
+            background: var(--bg-card);
+            color: #FFF;
+            font-family: var(--font-mono);
+            font-size: .72rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            padding: .9rem 1.8rem;
+            border-radius: var(--radius-full);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--border-subtle);
+            transform: translate(-50%, 200%);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+        }
+
+        .toast::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent-emerald);
+            border-radius: 50%;
+        }
+
+        /* ============ RESPONSIVE BREAKPOINTS ============ */
+        @media (max-width: 992px) {
+            .hero-main {
+                grid-template-columns: 1fr;
+            }
+            .hero-fig {
+                justify-self: start;
+                max-width: 280px;
+                margin-top: 1rem;
+            }
+            .metrics-bar {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-fig {
+                position: static;
+                max-width: 380px;
+            }
+            .skills-bento {
+                grid-template-columns: 1fr 1fr;
+            }
+            .work-row {
+                grid-template-columns: 2.5rem 1fr auto;
+                grid-template-areas: 'i t a' 'c c c';
+                row-gap: .5rem;
+            }
+            .w-idx { grid-area: i; }
+            .w-title-wrap { grid-area: t; }
+            .w-arrow { grid-area: a; }
+            .w-cat { grid-area: c; display: block; }
+            .w-year { display: none; }
+            .pm-meta {
+                grid-template-columns: 1fr 1fr;
+            }
+            .pm-body {
+                grid-template-columns: 1fr;
+            }
+            .pm-gallery {
+                grid-template-columns: 1fr;
+            }
+            .f-contact-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .head-meta { display: none; }
+            .metrics-bar {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.2rem;
+            }
+            .hero-foot {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .skills-bento {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .acc-body-in {
+                grid-template-columns: 1fr;
+                padding-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <noscript>
+        <style>
+            .preloader { display: none; }
+        </style>
+    </noscript>
+
+    <!-- Preloader -->
+    <div class="preloader" aria-hidden="true">
+        <div class="pre-top">
+            <span>Johns Antony</span>
+            <span>Dubai, UAE · Executive Portfolio</span>
+        </div>
+        <div class="pre-name">
+            <span class="ch">J</span><span class="ch">O</span><span class="ch">H</span><span class="ch">N</span><span class="ch">S</span>
+        </div>
+        <div class="pre-bottom">
+            <div class="pre-count">000</div>
+            <div class="pre-bar"><span></span></div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <div class="cursor-view" aria-hidden="true">VIEW</div>
+
+    <!-- Grain Overlay -->
+    <div class="noise" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="site-head">
+        <a href="#hero" class="logo" data-nav>Johns<em>.</em>Antony</a>
+        <div class="head-meta">
+            <span class="live-badge"><i class="live-dot"></i>Available for Senior Roles</span>
+            <span>Dubai, UAE — <b class="js-clock" style="color:#FFF;">—:—:—</b> (GST)</span>
+        </div>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu">
+            <span class="menu-txt">Menu</span>
+            <span class="menu-ic" aria-hidden="true"><i></i><i></i></span>
+        </button>
+    </header>
+
+    <!-- Fullscreen Menu Overlay -->
+    <div class="menu-overlay" aria-hidden="true">
+        <nav class="menu-nav">
+            <a class="m-link" href="#hero"><span class="m-idx">01</span><span class="m-wrap"><span class="in">Home &amp; Hero</span></span></a>
+            <a class="m-link" href="#works"><span class="m-idx">02</span><span class="m-wrap"><span class="in">E-Commerce &amp; Web Apps</span></span></a>
+            <a class="m-link" href="#about"><span class="m-idx">03</span><span class="m-wrap"><span class="in">Career &amp; Experience</span></span></a>
+            <a class="m-link" href="#capabilities"><span class="m-idx">04</span><span class="m-wrap"><span class="in">Core Capabilities</span></span></a>
+            <a class="m-link" href="#skills"><span class="m-idx">05</span><span class="m-wrap"><span class="in">Tech Stack &amp; Databases</span></span></a>
+            <a class="m-link" href="#contact"><span class="m-idx">06</span><span class="m-wrap"><span class="in">Contact Johns</span></span></a>
+        </nav>
+        <div class="menu-side">
+            <div>
+                <span class="h">Direct Communication</span>
+                <a href="mailto:your.johnsantonyjo@gmail.com">your.johnsantonyjo@gmail.com</a>
+                <br>
+                <a href="tel:+971588102728" style="color: var(--accent-primary); margin-top: .4rem; display: inline-block;">+971 58 810 2728</a>
+            </div>
+            <div>
+                <span class="h">Featured Deployments</span>
+                <ul class="m-soc">
+                    <li><a href="https://karjistore.com" target="_blank" rel="noopener">KarjiStore.com (12,000 SKUs) ↗</a></li>
+                    <li><a href="https://daima.ae" target="_blank" rel="noopener">Daima.ae Gourmet Sweets ↗</a></li>
+                    <li><a href="https://touchofoud.com" target="_blank" rel="noopener">TouchofOud.com Perfumes ↗</a></li>
+                    <li><a href="https://atelierperfumery.com" target="_blank" rel="noopener">AtelierPerfumery.com ↗</a></li>
+                    <li><a href="https://flowerdistrict.ae" target="_blank" rel="noopener">FlowerDistrict.ae Flowers ↗</a></li>
+                </ul>
+            </div>
+            <div>
+                <span class="h">Location &amp; Clock</span>
+                <span class="menu-time" style="color:var(--text-secondary);">Dubai, United Arab Emirates<br><b class="js-clock" style="color: var(--accent-primary);">—:—:—</b> (GMT+4 GST)</span>
+            </div>
+        </div>
+    </div>
+
+    <main>
+
+        <!-- ============ HERO SECTION ============ -->
+        <section class="hero" id="hero">
+            <div class="hero-top">
+                <span>Senior Web Developer · Shopify Specialist · Full-Stack &amp; IT Ops</span>
+                <span class="live-badge"><i class="live-dot"></i>Dubai, United Arab Emirates</span>
+            </div>
+
+            <div class="hero-main">
+                <div class="hero-title-wrap">
+                    <p class="hero-overline">Architect of Enterprise Commerce</p>
+                    <h1 class="hero-name" id="heroName" title="Click to toggle name">JOHNS</h1>
+                    <p class="hero-role-title">Shopify Specialist · Full-Stack Python Engineer · <b>E-Commerce Operations Lead</b></p>
+                    
+                    <div class="hero-tags-pill">
+                        <span class="hero-pill highlight">Shopify Account-to-Live Architect</span>
+                        <span class="hero-pill">12,000+ SKUs Backend Management</span>
+                        <span class="hero-pill">Custom Python &amp; Web Apps</span>
+                        <span class="hero-pill">Staff Training &amp; Role Permissions</span>
+                        <span class="hero-pill">Selenium / Appium QA Automation</span>
+                        <span class="hero-pill">Microsoft 365 &amp; Azure AD</span>
+                    </div>
+                </div>
+
+                <figure class="hero-fig">
+                    <div class="img-reveal">
+                        <img src="assets/johns_portrait.jpg" alt="Johns Antony — Senior Web &amp; Shopify Developer">
+                    </div>
+                    <figcaption>Johns Antony · BE Computer Science · Dubai, UAE</figcaption>
+                </figure>
+            </div>
+
+            <div class="hero-foot">
+                <span class="scroll-cue">Scroll to Explore
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 4v14m0 0l-5-5m5 5l5-5" />
+                    </svg>
+                </span>
+                <p class="hero-desc">
+                    Built and scaled enterprise digital commerce from inception: purchased accounts, coded every frontend &amp; backend section, established automated transactional notifications, managed <b>12,000+ backend SKUs (5,000+ active live products)</b> for <b>KarjiStore.com</b>, <b>Daima.ae</b>, <b>TouchofOud.com</b>, <b>AtelierPerfumery.com</b>, and engineered custom full-stack Python platforms, AI asset managers, and Ejari trackers.
+                </p>
+                <div class="hero-coords">
+                    Dubai, UAE<br>25.2048° N — 55.2708° E<br><span class="js-clock" style="font-weight:700; color:var(--accent-primary);">—:—:—</span> GST
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ KEY METRICS STATS BAR ============ -->
+        <div class="metrics-bar">
+            <div class="metric-item">
+                <span class="metric-num">12,000<span>+</span></span>
+                <span class="metric-lbl">Backend Products (Karji)</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-num">5,000<span>+</span></span>
+                <span class="metric-lbl">Active Live Store Products</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-num">10<span>+</span></span>
+                <span class="metric-lbl">Major Platforms Deployed</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-num">25<span>+</span></span>
+                <span class="metric-lbl">Git Repositories Managed</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-num">99.9<span>%</span></span>
+                <span class="metric-lbl">Production System Uptime</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-num">5<span>+</span></span>
+                <span class="metric-lbl">Years Enterprise Experience</span>
+            </div>
+        </div>
+
+        <!-- ============ MARQUEE TICKER ============ -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track"></div>
+        </div>
+
+        <!-- ============ SELECTED WORKS ============ -->
+        <section id="works">
+            <div class="sec-head">
+                <span class="sec-label" data-reveal><i>01</i>Featured Digital Platforms &amp; Stores</span>
+                <span class="sec-line" data-line></span>
+                <span class="sec-hint">( Click any project to open full case study &amp; live links )</span>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All Projects (10)</button>
+                <button class="filter-btn" data-filter="shopify">Shopify &amp; E-Commerce Stores (5)</button>
+                <button class="filter-btn" data-filter="custom">Custom Web Apps &amp; Python (3)</button>
+                <button class="filter-btn" data-filter="mobile">Mobile Apps &amp; QA Automation (2)</button>
+            </div>
+
+            <div class="works-list">
+                <!-- 01 KarjiStore -->
+                <div class="work-row" data-index="0" data-category="shopify" data-cursor="view" role="button" tabindex="0" aria-label="View KarjiStore project">
+                    <span class="w-idx">01</span>
+                    <div class="w-title-wrap">
+                        <h3 class="w-title">The House of Karji</h3>
+                        <span class="w-client">karjistore.com · Dubai, UAE <b class="w-badge-tag">12,000 Backend / 5,000 Live SKUs</b></span>
+                    </div>
+                    <span class="w-cat">Ground-Zero Account Setup to Live Deployment &amp; Staff Training</span>
+                    <span class="w-year">Shopify / App / Ops</span>
+                    <span class="w-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7M17 7H8M17 7v9" />
+                        </svg>
+                    </span>
+                    <img class="w-thumb" src="assets/projects/karji_2.jpg" alt="Karji Store">
+                </div>
+
+                <!-- 02 Daima -->
+                <div class="work-row" data-index="1" data-category="shopify" data-cursor="view" role="button" tabindex="0" aria-label="View Daima project">
+                    <span class="w-idx">02</span>
+                    <div class="w-title-wrap">
+                        <h3 class="w-title">Daima Gourmet Sweets</h3>
+                        <span class="w-client">daima.ae · UAE Malls &amp; Online Store</span>
+                    </div>
+                    <span class="w-cat">Custom Storefront Development, Catalog &amp; Notification Engine</span>
+                    <span class="w-year">Shopify / UI</span>
+                    <span class="w-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7M17 7H8M17 7v9" />
+                        </svg>
+                    </span>
+                    <img class="w-thumb" src="assets/projects/daima_2.png" alt="Daima Sweets">
+                </div>
+
+                <!-- 03 Touch of Oud -->
+                <div class="work-row" data-index="2" data-category="shopify" data-cursor="view" role="button" tabindex="0" aria-label="View Touch of Oud project">
+                    <span class="w-idx">03</span>
+                    <div class="w-title-wrap">
+                        <h3 class="w-title">Touch of Oud</h3>
+                        <span class="w-client">touchofoud.com · Luxury Arabian Fragrance House</span>
+                    </div>
+                    <span class="w-cat">Full Custom UI Sections, Olfactory Notes Breakdown &amp; Checkout</span>
+                    <span class="w-year">Shopify / Liquid</span>
+                    <span class="w-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7M17 7H8M17 7v9" />
+                        </svg>
+                    </span>
+                    <img class="w-thumb" src="assets/projects/touchofoud_2.jpg" alt="Touch of Oud">
+                </div>
+
+                <!-- 04 Atelier Perfumery -->
+                <div class="work-row" data-index="3" data-category="shopify" data-cursor="view" role="button" tabindex="0" aria-label="View Atelier Perfumery project">
+                    <span class="w-idx">04</span>
+                    <div class="w-title-wrap">
+                        <h3 class="w-title">Atelier Perfumery</h3>
+                        <span class="w-client">atelierperfumery.com · Niche Luxury Perfume House</span>
+                    </div>
+                    <span class="w-cat">Boutique Store Architecture, Multi-Brand Discovery &amp; Access Controls</span>
+                    <span class="w-year">E-Commerce</span>
+                    <span class="w-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7M17 7H8M17 7v9" />
+                        </svg>
+                    </span>
+                    <img class="w-thumb" src="assets/projects/atelier_2.jpg" alt="Atelier Perfumery">
+                </div>
+
+                <!-- 05 Flower District -->
+                <div class="work-row" data-index="4" data-category="shopify" data-cursor="view" role="button" tabindex="0" aria-label="View Flower District project">
+                    <span class="w-idx">05</span>
+                    <div class="w-title-wrap">
+                        <h3 class="w-title">Flower District</h3>
+                        <span class="w-client">flowerdistrict.ae · Bespoke Floral &amp; Luxury Gifting</span>
+                    </div>
+                    <span class="w-cat">Custom Delivery Slot Scheduler, Add-On Engine &amp; Mobile Gifting App</span>
+                    <span class="w-year">Web &amp; Mobile</span>
+                    <span class="w-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7M17 7H8M17 7v9" />
+                        </svg>
+                    </span>
+                    <img class="w-thumb" src="assets/projects/flowerdistrict_2.png" alt="Flower District">
+                </div>
+
+                <!-- 06 Custom Python E-Commerce Platform -->
+                <div class="work-row" data-index="5" data-category="custom" data-cursor="view" role="button" tabindex="0" aria-label="View Python E-Commerce project">
+                    <span class="w-idx">06</span>
+                    <div class="w-title-wrap">
+                        <h3 class="w-title">Custom Python E-Commerce Platform</h3>
+                        <span class="w-client">Full-Stack Python, Django / FastAPI &amp; PostgreSQL</span>
+                    </div>
+                    <span class="w-cat">Bespoke Merchant Dashboard, Celery Async Order Pipeline &amp; REST APIs</span>
+                    <span class="w-year">Python / Full-Stack</span>
+                    <span class="w-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7M17 7H8M17 7v9" />
+                        </svg>
+                    </span>
+                    <img class="w-thumb" src="assets/projects/pymall_1.jpg" alt="Python E-Commerce">
+                </div>
+
+                <!-- 07 AI-Powered Asset Manager -->
+                <div class="work-row" data-index="6" data-category="custom" data-cursor="view" role="button" tabindex="0" aria-label="View AI Asset Manager project">
+                    <span class="w-idx">07</span>
+                    <div class="w-title-wrap">
+                        <h3 class="w-title">AI-Powered IT Asset Intelligence</h3>
+                        <span class="w-client">Enterprise Asset Lifecycle &amp; Predictive Maintenance</span>
+                    </div>
+                    <span class="w-cat">Hardware Lifecycle, QR/Barcode Scanner, Topology Mapping &amp; AI Alerts</span>
+                    <span class="w-year">AI / SaaS</span>
+                    <span class="w-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7M17 7H8M17 7v9" />
+                        </svg>
+                    </span>
+                    <img class="w-thumb" src="assets/projects/ai_asset_1.jpg" alt="AI Asset Manager">
+                </div>
+
+                <!-- 08 Ejari Tracking Web App -->
+                <div class="work-row" data-index="7" data-category="custom" data-cursor="view" role="button" tabindex="0" aria-label="View Ejari Tracker project">
+                    <span class="w-idx">08</span>
+                    <div class="w-title-wrap">
+                        <h3 class="w-title">Ejari Contract Tracker (Dubai Real Estate)</h3>
+                        <span class="w-client">Dubai Tenancy Contract &amp; Renewal Engine</span>
+                    </div>
+                    <span class="w-cat">Tenancy Contract Vault, Cheque Schedule Tracking &amp; WhatsApp/Email Alerts</span>
+                    <span class="w-year">PropTech / Web</span>
+                    <span class="w-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7M17 7H8M17 7v9" />
+                        </svg>
+                    </span>
+                    <img class="w-thumb" src="assets/projects/ejari_1.jpg" alt="Ejari Tracker">
+                </div>
+
+                <!-- 09 Mechaura International -->
+                <div class="work-row" data-index="8" data-category="custom" data-cursor="view" role="button" tabindex="0" aria-label="View Mechaura project">
+                    <span class="w-idx">09</span>
+                    <div class="w-title-wrap">
+                        <h3 class="w-title">Mechaura International</h3>
+                        <span class="w-client">mechaurainternational.com · Engineering &amp; Industrial Solutions</span>
+                    </div>
+                    <span class="w-cat">Full Corporate Web Architecture, Inquiries Pipeline &amp; Server Hosting</span>
+                    <span class="w-year">Full-Stack</span>
+                    <span class="w-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7M17 7H8M17 7v9" />
+                        </svg>
+                    </span>
+                    <img class="w-thumb" src="assets/projects/mechaura_2.jpeg" alt="Mechaura International">
+                </div>
+
+                <!-- 10 ForWheels & Pacifyr Mobile Apps -->
+                <div class="work-row" data-index="9" data-category="mobile" data-cursor="view" role="button" tabindex="0" aria-label="View Mobile Apps & QA project">
+                    <span class="w-idx">10</span>
+                    <div class="w-title-wrap">
+                        <h3 class="w-title">ForWheels &amp; Pacifyr Mobile Apps</h3>
+                        <span class="w-client">Vehicle Rental App + Admin Portal &amp; Wellness Mobile App</span>
+                    </div>
+                    <span class="w-cat">Mobile Lifecycle, Appium Automation, RESTful APIs &amp; Admin Telemetry</span>
+                    <span class="w-year">App + QA</span>
+                    <span class="w-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17L17 7M17 7H8M17 7v9" />
+                        </svg>
+                    </span>
+                    <img class="w-thumb" src="assets/projects/forwheels_1.jpg" alt="ForWheels and Pacifyr">
+                </div>
+            </div>
+        </section>
+
+        <!-- Floating work preview hover container -->
+        <div class="work-preview" aria-hidden="true">
+            <img src="assets/projects/karji_2.jpg" alt="Karji">
+            <img src="assets/projects/daima_2.png" alt="Daima">
+            <img src="assets/projects/touchofoud_2.jpg" alt="Touch of Oud">
+            <img src="assets/projects/atelier_2.jpg" alt="Atelier">
+            <img src="assets/projects/flowerdistrict_2.png" alt="Flower District">
+            <img src="assets/projects/pymall_1.jpg" alt="Python E-Commerce">
+            <img src="assets/projects/ai_asset_1.jpg" alt="AI Asset Manager">
+            <img src="assets/projects/ejari_1.jpg" alt="Ejari Tracker">
+            <img src="assets/projects/mechaura_2.jpeg" alt="Mechaura">
+            <img src="assets/projects/forwheels_1.jpg" alt="ForWheels">
+            <span class="wp-cap"></span>
+        </div>
+
+        <!-- ============ ABOUT & CAREER ============ -->
+        <section id="about">
+            <div class="sec-head">
+                <span class="sec-label" data-reveal><i>02</i>About &amp; Career History</span>
+                <span class="sec-line" data-line></span>
+            </div>
+
+            <p class="about-statement" data-words>
+                Bridging ground-up Shopify architecture, custom Python web applications, automated QA engineering, and enterprise IT infrastructure.
+            </p>
+
+            <div class="about-grid">
+                <figure class="about-fig">
+                    <div class="img-reveal">
+                        <img src="assets/johns_portrait.jpg" alt="Johns Antony" data-parallax>
+                    </div>
+                    <figcaption>Johns Antony · BE Computer Science (CGPA 8.27) · Dubai, UAE</figcaption>
+                </figure>
+
+                <div class="about-copy">
+                    <p data-reveal>
+                        I am a <b>Senior Web Developer, Shopify Specialist, and Full-Stack IT Professional</b> with over 5 years of multidisciplinary engineering experience in Dubai, UAE.
+                    </p>
+                    <p data-reveal>
+                        I don't just maintain existing themes; I build digital storefronts from scratch. I acquired and configured the <b>Shopify accounts from inception</b>, hand-coded every custom section, established automated transactional notifications (email/SMS/WhatsApp), implemented strict user access controls, and scaled the catalog of <b>KarjiStore.com</b> to over <b>12,000 backend products (5,000 active live items)</b>. I also trained in-house fulfillment, customer support, and sales teams to operate the systems independently.
+                    </p>
+                    <p data-reveal>
+                        Beyond Shopify, I develop custom full-stack solutions: from a <b>Python/Django/PostgreSQL e-commerce platform</b> to an <b>AI-powered IT Asset Intelligence Manager</b>, an <b>Ejari Contract Tracker</b> for Dubai properties, and enterprise ticketing tools.
+                    </p>
+
+                    <div class="stats-grid">
+                        <div class="stat" data-reveal>
+                            <b data-count="5" data-pad="2">0</b>
+                            <span>Years Experience</span>
+                        </div>
+                        <div class="stat" data-reveal>
+                            <b data-count="12000" data-pad="0">0</b>
+                            <span>Products Managed</span>
+                        </div>
+                        <div class="stat" data-reveal>
+                            <b data-count="25" data-pad="2">0</b>
+                            <span>Git Repositories</span>
+                        </div>
+                    </div>
+
+                    <h3 style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: #FFF; margin-top: 1rem;" data-reveal>Work Experience &amp; Positions</h3>
+
+                    <div class="experience-timeline">
+                        <!-- Role 1 -->
+                        <div class="exp-card" data-reveal>
+                            <div class="exp-head">
+                                <span class="exp-title">Web Developer / Shopify Developer / E-Commerce Specialist</span>
+                                <span class="exp-period">Current Position</span>
+                            </div>
+                            <div class="exp-company">Maylaa International Trading LLC — Dubai, UAE</div>
+                            <p class="exp-desc">
+                                • Set up, developed, deployed, and scaled e-commerce platforms for major UAE retail brands: <b>KarjiStore.com</b> (12,000 backend SKUs / 5,000 live), <b>Daima.ae</b>, <b>TouchofOud.com</b>, <b>AtelierPerfumery.com</b>, and <b>FlowerDistrict.ae</b>.<br>
+                                • Developed every UI/UX section from scratch, optimized checkout flows, integrated multi-currency payment gateways, and built transactional alert triggers.<br>
+                                • Conducted comprehensive in-house training for inventory, marketing, and customer care teams on Shopify Admin, order processing, and catalog maintenance.<br>
+                                • Supported enterprise IT infrastructure across retail outlets: POS systems, barcode scanners, payment terminals, CCTV, biometric access, Microsoft 365, and Azure AD.
+                            </p>
+                        </div>
+
+                        <!-- Role 2 -->
+                        <div class="exp-card" data-reveal>
+                            <div class="exp-head">
+                                <span class="exp-title">Software QA Tester</span>
+                                <span class="exp-period">2023 — Nov 2025 (2 yrs 11 mos)</span>
+                            </div>
+                            <div class="exp-company">Ceino Technologies — Kozhikode, Kerala, India</div>
+                            <p class="exp-desc">
+                                • Executed manual and automated testing across enterprise web and mobile applications.<br>
+                                • Authored test automation frameworks using <b>Selenium WebDriver</b> and <b>Appium</b>, increasing test coverage and accelerating release cycles by 40%.<br>
+                                • Managed end-to-end defect tracking in Jira and Trello, collaborating in Agile/Scrum sprint planning and retrospectives.
+                            </p>
+                        </div>
+
+                        <!-- Role 3 -->
+                        <div class="exp-card" data-reveal>
+                            <div class="exp-head">
+                                <span class="exp-title">System Engineer</span>
+                                <span class="exp-period">Sep 2022 — May 2023 (9 mos)</span>
+                            </div>
+                            <div class="exp-company">Wiinnova Software Labs — Kerala, India</div>
+                            <p class="exp-desc">
+                                • Provided technical system administration and environment setup for development and QA teams.<br>
+                                • Optimized internal network infrastructure, server deployments, and hardware troubleshooting.
+                            </p>
+                        </div>
+
+                        <!-- Role 4 -->
+                        <div class="exp-card" data-reveal>
+                            <div class="exp-head">
+                                <span class="exp-title">System Administrator &amp; IT Support Specialist</span>
+                                <span class="exp-period">Jan 2021 — 2023 (2+ yrs)</span>
+                            </div>
+                            <div class="exp-company">Various Organizations — Kerala, India</div>
+                            <p class="exp-desc">
+                                • Maintained network infrastructure, remote VPN connectivity, and firewall security maintaining 99%+ uptime.<br>
+                                • Installed and configured CCTV networks, biometric fingerprint devices, PABX telephony, and POS peripherals.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CAPABILITIES ACCORDION ============ -->
+        <section class="dark" id="capabilities">
+            <div class="sec-head">
+                <span class="sec-label" data-reveal><i>03</i>Core Capabilities &amp; Architecture</span>
+                <span class="sec-line" data-line></span>
+            </div>
+            <p class="cap-intro" data-reveal>
+                From ground-zero account setup and custom Liquid coding to high-concurrency Python backend engineering.
+            </p>
+
+            <!-- Acc 1 -->
+            <div class="acc-item open">
+                <button class="acc-head" aria-expanded="true">
+                    <span class="a-idx">01</span>
+                    <span class="acc-title">End-to-End Shopify Engineering &amp; Operations</span>
+                    <span class="acc-icon" aria-hidden="true"></span>
+                </button>
+                <div class="acc-body">
+                    <div class="acc-body-in">
+                        <p>
+                            Purchasing Shopify accounts, architecting bespoke themes with Liquid/JSON, configuring high-volume catalogs (12,000+ products), setting up multi-currency payment gateways (Stripe, Tabby, Tamara, Network International), automated email/SMS/WhatsApp order notifications, role permissions, and staff training.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">Shopify Liquid</span>
+                            <span class="tag">12,000+ SKU Catalog</span>
+                            <span class="tag">Staff Training</span>
+                            <span class="tag">Payment Gateways</span>
+                            <span class="tag">Order Notifications</span>
+                            <span class="tag">Custom Checkout</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acc 2 -->
+            <div class="acc-item">
+                <button class="acc-head" aria-expanded="false">
+                    <span class="a-idx">02</span>
+                    <span class="acc-title">Full-Stack Python &amp; Web App Engineering</span>
+                    <span class="acc-icon" aria-hidden="true"></span>
+                </button>
+                <div class="acc-body">
+                    <div class="acc-body-in">
+                        <p>
+                            Building custom software: Python (Django/FastAPI) e-commerce platforms, AI-driven IT Asset Intelligence systems, Ejari tenancy tracking web apps, IT service desk ticketing systems, and corporate web platforms with PostgreSQL, Redis, and RESTful APIs.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">Python (Django / FastAPI)</span>
+                            <span class="tag">PostgreSQL &amp; Redis</span>
+                            <span class="tag">AI Asset Management</span>
+                            <span class="tag">Ejari Tracking App</span>
+                            <span class="tag">Ticketing Tool</span>
+                            <span class="tag">RESTful APIs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acc 3 -->
+            <div class="acc-item">
+                <button class="acc-head" aria-expanded="false">
+                    <span class="a-idx">03</span>
+                    <span class="acc-title">Software QA &amp; Test Automation (Selenium / Appium)</span>
+                    <span class="acc-icon" aria-hidden="true"></span>
+                </button>
+                <div class="acc-body">
+                    <div class="acc-body-in">
+                        <p>
+                            Full lifecycle quality assurance for web and mobile platforms. Building robust test automation suites with Selenium WebDriver and Appium, executing functional, regression, cross-browser, and API testing, with structured defect tracking in Jira.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">Selenium WebDriver</span>
+                            <span class="tag">Appium Mobile Testing</span>
+                            <span class="tag">Jira &amp; STLC</span>
+                            <span class="tag">Regression Automation</span>
+                            <span class="tag">Cross-Browser Testing</span>
+                            <span class="tag">UAT Coordination</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acc 4 -->
+            <div class="acc-item">
+                <button class="acc-head" aria-expanded="false">
+                    <span class="a-idx">04</span>
+                    <span class="acc-title">Enterprise IT, Cloud &amp; Retail POS Operations</span>
+                    <span class="acc-icon" aria-hidden="true"></span>
+                </button>
+                <div class="acc-body">
+                    <div class="acc-body-in">
+                        <p>
+                            Multi-site IT operations: Microsoft 365, Azure Active Directory, Windows Server, Linux (Ubuntu/CentOS), network routing, firewalls, and retail technology (POS hardware, barcode scanners, payment terminals, CCTV, and biometric access control).
+                        </p>
+                        <div class="tags">
+                            <span class="tag">Microsoft 365 Admin</span>
+                            <span class="tag">Azure AD</span>
+                            <span class="tag">POS &amp; Peripherals</span>
+                            <span class="tag">VPN &amp; Firewalls</span>
+                            <span class="tag">CCTV &amp; Biometrics</span>
+                            <span class="tag">99.9% Uptime SLA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TECH ECOSYSTEM BENTO ============ -->
+        <section class="skills-grid-section" id="skills">
+            <div class="sec-head">
+                <span class="sec-label" data-reveal><i>04</i>Technical Stacks &amp; Databases</span>
+                <span class="sec-line" data-line></span>
+            </div>
+
+            <div class="skills-bento">
+                <!-- Card 1 -->
+                <div class="bento-card" data-reveal>
+                    <div>
+                        <div class="bento-num">01 / E-COMMERCE &amp; FRONTEND</div>
+                        <h4 class="bento-title">E-Commerce &amp; UI</h4>
+                        <p class="bento-desc">End-to-end storefront creation, custom Liquid templating, and responsive web design.</p>
+                    </div>
+                    <div class="bento-list">
+                        <span class="bento-tag">Shopify Liquid</span>
+                        <span class="bento-tag">HTML5 / CSS3</span>
+                        <span class="bento-tag">JavaScript (ES6+)</span>
+                        <span class="bento-tag">WordPress / PHP</span>
+                        <span class="bento-tag">Tailwind CSS</span>
+                        <span class="bento-tag">JSON / AJAX</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bento-card" data-reveal>
+                    <div>
+                        <div class="bento-num">02 / BACKEND &amp; PYTHON</div>
+                        <h4 class="bento-title">Backend &amp; APIs</h4>
+                        <p class="bento-desc">Custom web applications, async task queues, and REST API architectures.</p>
+                    </div>
+                    <div class="bento-list">
+                        <span class="bento-tag">Python</span>
+                        <span class="bento-tag">Django</span>
+                        <span class="bento-tag">FastAPI</span>
+                        <span class="bento-tag">Java</span>
+                        <span class="bento-tag">Celery Queues</span>
+                        <span class="bento-tag">RESTful APIs</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bento-card" data-reveal>
+                    <div>
+                        <div class="bento-num">03 / DATABASES &amp; STORAGE</div>
+                        <h4 class="bento-title">Databases &amp; Cache</h4>
+                        <p class="bento-desc">Relational databases, high-speed caching, and e-commerce inventory datastores.</p>
+                    </div>
+                    <div class="bento-list">
+                        <span class="bento-tag">PostgreSQL</span>
+                        <span class="bento-tag">MySQL</span>
+                        <span class="bento-tag">SQLite</span>
+                        <span class="bento-tag">Redis Cache</span>
+                        <span class="bento-tag">Shopify Storefront API</span>
+                        <span class="bento-tag">Firebase</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bento-card" data-reveal>
+                    <div>
+                        <div class="bento-num">04 / QA &amp; AUTOMATION</div>
+                        <h4 class="bento-title">QA &amp; Mobile Testing</h4>
+                        <p class="bento-desc">Automated testing pipelines, regression testing, and mobile app validation.</p>
+                    </div>
+                    <div class="bento-list">
+                        <span class="bento-tag">Selenium WebDriver</span>
+                        <span class="bento-tag">Appium</span>
+                        <span class="bento-tag">Jira</span>
+                        <span class="bento-tag">Trello</span>
+                        <span class="bento-tag">STLC / SDLC</span>
+                        <span class="bento-tag">Agile / Scrum</span>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bento-card" data-reveal>
+                    <div>
+                        <div class="bento-num">05 / DEVOPS &amp; CLOUD</div>
+                        <h4 class="bento-title">DevOps &amp; Infrastructure</h4>
+                        <p class="bento-desc">Git version control, Linux server administration, domain/SSL routing, and cloud IAM.</p>
+                    </div>
+                    <div class="bento-list">
+                        <span class="bento-tag">Git (25+ Repos)</span>
+                        <span class="bento-tag">Microsoft 365</span>
+                        <span class="bento-tag">Azure AD</span>
+                        <span class="bento-tag">Linux (Ubuntu/CentOS)</span>
+                        <span class="bento-tag">Nginx / SSL / DNS</span>
+                        <span class="bento-tag">Firewalls &amp; VPN</span>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bento-card" data-reveal>
+                    <div>
+                        <div class="bento-num">06 / RETAIL &amp; HARDWARE</div>
+                        <h4 class="bento-title">Retail Systems &amp; Ops</h4>
+                        <p class="bento-desc">Store hardware integration, POS peripherals, physical security, and team training.</p>
+                    </div>
+                    <div class="bento-list">
+                        <span class="bento-tag">POS Systems</span>
+                        <span class="bento-tag">Barcode Scanners</span>
+                        <span class="bento-tag">CCTV Networks</span>
+                        <span class="bento-tag">Biometrics</span>
+                        <span class="bento-tag">PABX Telephony</span>
+                        <span class="bento-tag">Staff Training</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============ FOOTER / CONTACT ============ -->
+    <footer id="contact">
+        <div class="f-main">
+            <p class="f-kicker" data-reveal>05 — Direct Connect · Build High-Impact Platforms</p>
+            <h2 class="f-title" data-chars>LET&rsquo;S <em>CONNECT</em></h2>
+        </div>
+
+        <div class="f-contact-cards">
+            <div class="f-card" data-reveal>
+                <span class="h">Email Address</span>
+                <a class="f-val" href="mailto:your.johnsantonyjo@gmail.com">your.johnsantonyjo@gmail.com</a>
+                <button class="copy-btn js-copy" data-copy="your.johnsantonyjo@gmail.com">Copy Email Address</button>
+            </div>
+
+            <div class="f-card" data-reveal>
+                <span class="h">Mobile &amp; WhatsApp</span>
+                <a class="f-val" href="tel:+971588102728">+971 58 810 2728</a>
+                <button class="copy-btn js-copy" data-copy="+971588102728">Copy Phone Number</button>
+            </div>
+
+            <div class="f-card" data-reveal>
+                <span class="h">Location &amp; Networking</span>
+                <p class="f-val">Dubai, United Arab Emirates</p>
+                <a href="https://linkedin.com/in/johns-antony" target="_blank" rel="noopener" class="copy-btn" style="display:inline-block; margin-top:.6rem;">View LinkedIn Profile ↗</a>
+            </div>
+        </div>
+
+        <div class="f-bottom">
+            <span>&copy; 2026 Johns Antony — Senior Web &amp; Shopify Developer</span>
+            <span>Dubai, United Arab Emirates</span>
+            <button class="to-top" id="toTop">Back to Top
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 19V5m0 0l-7 7m7-7l7 7" />
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <!-- ============ CASE STUDY DETAIL MODAL ============ -->
+    <div class="pmodal" id="pmodal" aria-hidden="true">
+        <div class="pmodal-scrim" data-close></div>
+        <div class="pmodal-sheet" role="dialog" aria-modal="true" aria-label="Project details">
+            
+            <!-- Sticky Modal Top Header -->
+            <div class="pm-topbar">
+                <div class="pm-top-left">
+                    <span class="pm-index" id="pmTopIndex" style="font-size: .75rem;">01 / 10</span>
+                    <span class="pm-top-title" id="pmTopTitle">The House of Karji</span>
+                </div>
+                <div class="pm-top-actions">
+                    <a class="pm-live-link" id="pmTopLiveBtn" href="#" target="_blank" rel="noopener" style="margin-top: 0; padding: .45rem 1.1rem; font-size: .68rem;">Visit Live Site ↗</a>
+                    <button class="pm-close-btn" data-close aria-label="Close modal">
+                        <span>Close</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                            <path d="M6 6l12 12M18 6L6 18" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pmodal-scroll" id="pmScroll">
+                <div class="pm-head">
+                    <span class="pm-index">01 / 10</span>
+                    <h3 class="pm-title">KarjiStore.com</h3>
+                    <p class="pm-cat">Luxury Fragrance E-Commerce &amp; Mobile App Platform</p>
+                </div>
+                <div class="pm-meta">
+                    <div><span>Platform</span><b class="pm-client">karjistore.com</b></div>
+                    <div><span>Role</span><b class="pm-role">Lead Shopify Developer</b></div>
+                    <div><span>Scale &amp; Catalog</span><b class="pm-year">12,000 SKUs / 5,000 Live</b></div>
+                    <div><span>Tech Stack</span><b class="pm-stack">Shopify Liquid, Mobile App, POS</b></div>
+                </div>
+                <div class="pm-hero-media">
+                    <img class="pm-img1" src="assets/projects/karji_2.jpg" alt="Project featured visual">
+                </div>
+                <div class="pm-body">
+                    <div>
+                        <p class="pm-p1" style="margin-bottom: 1.5rem;"></p>
+                        <a class="pm-live-link" id="pmLiveBtn" href="#" target="_blank" rel="noopener">Visit Live Website ↗</a>
+                    </div>
+                    <div class="pm-highlights-card">
+                        <h4 class="pm-hl-title">Key Responsibilities &amp; Architecture:</h4>
+                        <ul class="pm-hl-list" id="pmHighlights">
+                            <!-- Injected dynamically -->
+                        </ul>
+                    </div>
+                </div>
+                <div class="pm-gallery">
+                    <figure>
+                        <img class="pm-img2" src="assets/projects/karji_1.svg" alt="Detail visual a">
+                        <figcaption id="pmCap1">fig. a — Brand Identity &amp; Storefront</figcaption>
+                    </figure>
+                    <figure>
+                        <img class="pm-img3" src="assets/projects/karji_3.jpg" alt="Detail visual b">
+                        <figcaption id="pmCap2">fig. b — Product Catalog &amp; Collection Assets</figcaption>
+                    </figure>
+                </div>
+                <div class="pm-next" id="pmNext">
+                    <div>
+                        <span style="font-family:var(--font-mono); font-size:.7rem; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:.3rem;">Next Case Study</span>
+                        <span class="pm-next-title">Daima Gourmet</span>
+                    </div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:26px; height:26px; color:var(--accent-primary);">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Component -->
+    <div class="toast" id="toast" role="status">Copied to clipboard</div>
+
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+    
+    <script>
+        /* ================= SETUP & GLOBALS ================= */
+        const $ = (s, c = document) => c.querySelector(s);
+        const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+        gsap.registerPlugin(ScrollTrigger);
+        const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        /* Smooth scroll via Lenis */
+        let lenis = null;
+        if (!RM && typeof Lenis !== 'undefined') {
+            lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+            lenis.on('scroll', ScrollTrigger.update);
+            gsap.ticker.add(t => lenis.raf(t * 1000));
+            gsap.ticker.lagSmoothing(0);
+        }
+        function scrollToTarget(t) {
+            if (lenis) lenis.scrollTo(t, { duration: 1.4 });
+            else if (typeof t === 'number') window.scrollTo({ top: t, behavior: 'smooth' });
+            else t.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        /* Text splitting utility */
+        function splitChars(el, inner = false) {
+            const txt = el.textContent.trim(); el.textContent = '';
+            return [...txt].map(c => {
+                const w = document.createElement('span'); w.className = 'ch';
+                const i = document.createElement('span'); i.className = 'in'; i.textContent = c;
+                w.appendChild(i); el.appendChild(w);
+                return inner ? i : w;
+            });
+        }
+        function splitWords(el) {
+            el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w" style="display:inline-block">${w}</span>`).join(' ');
+            return $$('.w', el);
+        }
+
+        /* ================= DETAILED PROJECT DATA (10 Case Studies) ================= */
+        const PROJECTS = [
+            {
+                title: 'The House of Karji',
+                cat: 'Flagship Luxury E-Commerce & Mobile App',
+                year: '12,000 Backend / 5,000 Live SKUs',
+                client: 'karjistore.com',
+                role: 'Lead Shopify Developer & E-Commerce Architect',
+                stack: 'Shopify Liquid · Mobile App · POS Inventory Sync · Multi-Gateway Payments',
+                url: 'https://karjistore.com',
+                p1: '<b>The House of Karji</b> is one of the UAE’s most prestigious luxury perfume and lifestyle retailers, operating over 20 flagship showrooms across the Emirates. I built and launched <b>karjistore.com</b> from ground zero — starting with purchasing and configuring the enterprise Shopify account, architecting every single frontend and backend section, through to live deployment, staff training, and continuous evolution.',
+                highlights: [
+                    'Built & configured the Shopify account from initial purchase to full live deployment.',
+                    'Manages massive inventory scale: <b>~12,000 products in backend</b> and <b>~5,000 active live products</b>.',
+                    'Hand-coded custom Shopify Liquid sections: New Arrivals, Shop by Category (Fragrance, Accessories, Fine Pens, Gift Sets), Brand Spotlights, and Instagram reels.',
+                    'Engineered automated transactional alerts: Email, SMS, and WhatsApp order status notifications.',
+                    'Conducted complete in-house training for merchandising, fulfillment, and customer support teams.',
+                    'Maintained seamless multi-branch retail POS inventory synchronization across 20+ UAE showrooms.'
+                ],
+                cap1: 'fig. a — Karji Store Official Storefront & Khawaneej Mall Launch',
+                cap2: 'fig. b — Luxury Fragrance Catalog (Essential Parfums / Goldfield & Banks)',
+                imgs: ['assets/projects/karji_2.jpg', 'assets/projects/karji_1.svg', 'assets/projects/karji_3.jpg']
+            },
+            {
+                title: 'Daima Gourmet Delicacies',
+                cat: 'Gourmet Confectionery & Sweets Shopify Store',
+                year: 'Live Retail Store',
+                client: 'daima.ae',
+                role: 'Shopify Developer & Operations Lead',
+                stack: 'Shopify Liquid · Category Taxonomy · Banners · Inventory Alerts',
+                url: 'https://www.daima.ae',
+                p1: '<b>Daima</b> is an iconic gourmet confectionery and luxury sweets retailer with prominent boutiques in Dubai Hills Mall, BurJuman, and Town Centre Jumeirah. I developed each and every section of the online store, delivering an appetizing, high-conversion visual design that reflects their HACCP-certified, Halal-certified premium standards.',
+                highlights: [
+                    'Developed custom responsive storefront sections for Arabic Sweets, Stuffed Dates, Chocolates, and Nuts.',
+                    'Integrated multi-tiered discount engines, seasonal Ramadan/Eid gifting bundles, and promotional banners.',
+                    'Implemented customer-friendly navigation with quick filters, variant selectors, and mobile-optimized cart.',
+                    'Trained retail and sales staff on order fulfillment, stock alerts, and catalog price updates.'
+                ],
+                cap1: 'fig. a — Daima Gourmet Official Brand Logo & Identity',
+                cap2: 'fig. b — Chocolate & Stuffed Dates Luxury Collections',
+                imgs: ['assets/projects/daima_2.png', 'assets/projects/daima_1.svg', 'assets/projects/daima_3.jpg']
+            },
+            {
+                title: 'Touch of Oud',
+                cat: 'Heritage Arabian Luxury Fragrance Store',
+                year: 'Live Perfumery Store',
+                client: 'touchofoud.com',
+                role: 'Shopify Developer & E-Commerce Specialist',
+                stack: 'Shopify Liquid · Olfactory Notes UI · Multi-Currency · Payment Testing',
+                url: 'https://www.touchofoud.com',
+                p1: '<b>Touch of Oud</b> blends French and oriental Arabian perfumery traditions with flagship retail boutiques in Dubai Mall and Dalma Mall. I engineered the entire online shopping experience, tailoring custom Liquid sections to articulate top, heart, and base fragrance notes and dukhoon collections.',
+                highlights: [
+                    'Engineered custom interactive fragrance profiles and olfactory notes visualization.',
+                    'Configured multi-currency checkout (AED, SAR, USD, KWD) with local GCC payment gateways.',
+                    'Handled promotional campaign assets, high-conversion banners, and user role permission security.',
+                    'Conducted rigorous cross-device regression testing before new perfume launches.'
+                ],
+                cap1: 'fig. a — Touch of Oud Brand Identity Logo',
+                cap2: 'fig. b — Kuzama & Rajwan Extrait de Parfum Showcase',
+                imgs: ['assets/projects/touchofoud_2.jpg', 'assets/projects/touchofoud_1.svg', 'assets/projects/touchofoud_3.jpg']
+            },
+            {
+                title: 'Atelier Perfumery',
+                cat: 'Niche Luxury Fragrance House Platform',
+                year: 'Live Niche Store',
+                client: 'atelierperfumery.com',
+                role: 'Shopify Developer & Store Admin',
+                stack: 'Shopify · UX Customization · Multi-Brand Catalog · Speed Optimization',
+                url: 'https://atelierperfumery.com',
+                p1: '<b>Atelier Perfumery</b> represents high-end niche perfumery across the UAE (Galleria Mall Dubai, Yas Mall, Dalma Mall). I architected and maintain their digital storefront, supporting exclusive international fragrance houses such as Bvlgari, Clive Christian, and Amorino.',
+                highlights: [
+                    'Built bespoke brand discovery portals and niche fragrance curation modules.',
+                    'Optimized image rendering and page speed, achieving 90+ mobile performance score.',
+                    'Configured automated customer re-engagement emails and back-in-stock alerts.',
+                    'Trained in-house staff on sample vial management and boutique order fulfillment.'
+                ],
+                cap1: 'fig. a — Atelier Perfumery Brand Vector & Showcase',
+                cap2: 'fig. b — Niche Fragrance Category & J.F. Schwarzlose Assets',
+                imgs: ['assets/projects/atelier_2.jpg', 'assets/projects/atelier_1.svg', 'assets/projects/atelier_3.jpg']
+            },
+            {
+                title: 'Flower District',
+                cat: 'Bespoke Floral & Luxury Gifting Solution',
+                year: 'Web Store & Mobile App',
+                client: 'flowerdistrict.ae',
+                role: 'Web & Mobile App Operations Specialist',
+                stack: 'Shopify · Delivery Slot Engine · Gift Add-Ons · App QA',
+                url: 'https://flowerdistrict.ae',
+                p1: '<b>Flower District</b> delivers handcrafted floral arrangements and bespoke gift boxes across the UAE. I engineered the delivery date/time slot scheduling system, custom gift add-on selectors, and maintained feature parity between the web store and mobile app.',
+                highlights: [
+                    'Built a custom calendar and time-slot delivery scheduler tailored for same-day Dubai delivery.',
+                    'Engineered one-click gift bundle add-ons (custom cards, chocolates, balloons, teddy bears).',
+                    'Maintained high-availability checkout infrastructure during peak Valentine’s & Mother’s Day traffic.',
+                    'Managed mobile application testing and release workflows.'
+                ],
+                cap1: 'fig. a — Flower District Brand Vector',
+                cap2: 'fig. b — Luxury Bouquet & Gifting Collections',
+                imgs: ['assets/projects/flowerdistrict_2.png', 'assets/projects/flowerdistrict_1.svg', 'assets/projects/flowerdistrict_3.png']
+            },
+            {
+                title: 'Custom Python Full-Stack E-Commerce Platform',
+                cat: 'Python / Django / PostgreSQL Enterprise Platform',
+                year: 'Full-Stack Web App',
+                client: 'PyCommerce Platform',
+                role: 'Full-Stack Python Engineer',
+                stack: 'Python · Django · FastAPI · PostgreSQL · Redis · Celery · Tailwind',
+                url: '#',
+                p1: 'Architected and implemented a complete <b>Python-based Full-Stack E-Commerce Platform</b> with an executive merchant dashboard. Engineered to process high concurrency orders, manage dynamic product catalogs, and handle automated background tasks using Celery and Redis.',
+                highlights: [
+                    'Built modular backend with Django ORM & FastAPI REST endpoints for sub-30ms response times.',
+                    'Designed PostgreSQL schema with indexed inventory tables and relational order pipelines.',
+                    'Integrated Celery worker queues for automated PDF invoice generation and transaction webhooks.',
+                    'Implemented token-based JWT authentication, role-based access control, and analytics telemetry.'
+                ],
+                cap1: 'fig. a — Merchant Analytics & Sales Trend Dashboard',
+                cap2: 'fig. b — Catalog Management & REST API Endpoint Telemetry',
+                imgs: ['assets/projects/pymall_1.jpg', 'assets/projects/pymall_1.jpg', 'assets/projects/pymall_1.jpg']
+            },
+            {
+                title: 'AI-Powered IT Asset Intelligence',
+                cat: 'AI & Enterprise Hardware Lifecycle Manager',
+                year: 'Enterprise SaaS System',
+                client: 'AssetIntel Platform',
+                role: 'Full-Stack Developer & Systems Architect',
+                stack: 'Python · AI Predictive Models · SQLite/PostgreSQL · QR Scanner · Network Topology',
+                url: '#',
+                p1: 'Developed an intelligent <b>AI-Powered Asset Management System</b> that tracks enterprise IT hardware, predicts component failure before it occurs, models asset depreciation, and manages barcode/QR inventory scanning across multi-branch environments.',
+                highlights: [
+                    'Built predictive maintenance alert engine analyzing equipment age, temperature, and usage cycles.',
+                    'Integrated browser-based QR/barcode camera scanner for rapid asset check-in and audits.',
+                    'Visualized interactive network device topology across routers, switches, and server racks.',
+                    'Automated 24-month straight-line and accelerated depreciation financial forecasting.'
+                ],
+                cap1: 'fig. a — AI Predictive Maintenance & Topology Dashboard',
+                cap2: 'fig. b — QR Barcode Asset Tracking & Depreciation Curves',
+                imgs: ['assets/projects/ai_asset_1.jpg', 'assets/projects/ai_asset_1.jpg', 'assets/projects/ai_asset_1.jpg']
+            },
+            {
+                title: 'Ejari Contract Tracker (Dubai Real Estate)',
+                cat: 'Dubai Tenancy Contract & Renewal Platform',
+                year: 'PropTech Web Application',
+                client: 'Ejari Tracker Dubai',
+                role: 'Web Application Developer',
+                stack: 'JavaScript · Node/Python · PostgreSQL · WhatsApp API · Mapbox',
+                url: '#',
+                p1: 'Created a specialized <b>Ejari Real Estate Contract Tracking Web App</b> designed for Dubai property managers and corporate tenants to track lease agreements, automated renewal notices, cheque payment schedules, and compliance documents.',
+                highlights: [
+                    'Engineered 90/60/30-day automated tenancy renewal alert timeline with WhatsApp and Email triggers.',
+                    'Built post-dated cheque payment schedule tracker with bank clearance status indicators.',
+                    'Integrated interactive Dubai property location map linking units across Downtown, Palm, and Marina.',
+                    'Encrypted document vault storing Ejari certificates, title deeds, and passport copies.'
+                ],
+                cap1: 'fig. a — Active Tenancy Contracts & Renewal Pipeline',
+                cap2: 'fig. b — Cheque Payment Schedule & Dubai Property Map',
+                imgs: ['assets/projects/ejari_1.jpg', 'assets/projects/ejari_1.jpg', 'assets/projects/ejari_1.jpg']
+            },
+            {
+                title: 'Mechaura International',
+                cat: 'Industrial & Engineering Corporate Web Platform',
+                year: 'Live Corporate Website',
+                client: 'mechaurainternational.com',
+                role: 'Full-Stack Web Developer',
+                stack: 'WordPress · PHP · HTML5/CSS3 · DNS/SSL · Hostinger VPS',
+                url: 'https://mechaurainternational.com',
+                p1: '<b>Mechaura International</b> is an industrial engineering, specialized tooling, and equipment provider. I engineered their corporate digital presence from scratch, featuring dynamic product catalogs, quotation inquiry pipelines, and technical specification sheets.',
+                highlights: [
+                    'Built responsive industrial equipment and specialized brush showcase catalogs.',
+                    'Implemented interactive quotation request forms with instant email dispatch.',
+                    'Configured DNS records, SSL certificates, business email routing, and VPS hosting.',
+                    'Optimized on-page SEO metadata for engineering keywords across UAE and GCC.'
+                ],
+                cap1: 'fig. a — Mechaura Corporate Brand Logo',
+                cap2: 'fig. b — Industrial Tools & Specialized Equipment Catalog',
+                imgs: ['assets/projects/mechaura_2.jpeg', 'assets/projects/mechaura_1.webp', 'assets/projects/mechaura_3.jpeg']
+            },
+            {
+                title: 'ForWheels & Pacifyr Mobile Apps',
+                cat: 'Automotive Rental Portal & Wellness Mobile App',
+                year: 'Mobile Apps + Admin Panel',
+                client: 'ForWheels & Pacifyr',
+                role: 'Mobile Developer & QA Engineer',
+                stack: 'Mobile Engineering · Appium Automation · REST APIs · Web Admin Dashboard',
+                url: '#',
+                p1: 'Contributed to the engineering and test automation of <b>ForWheels</b> (a vehicle rental app and real-time fleet telemetry web dashboard) and <b>Pacifyr</b> (a mindfulness and mental health mobile application).',
+                highlights: [
+                    'Built executive web admin portal for ForWheels tracking fleet utilization and active bookings.',
+                    'Automated mobile regression suites with Appium across Android and iOS builds.',
+                    'Validated secure REST API communication and user session management.',
+                    'Managed defect lifecycle and release verification gates in Jira.'
+                ],
+                cap1: 'fig. a — ForWheels Fleet Telemetry & Mobile Booking App',
+                cap2: 'fig. b — Pacifyr Mindfulness & Mood Tracking Mobile App',
+                imgs: ['assets/projects/forwheels_1.jpg', 'assets/projects/pacifyr_1.jpg', 'assets/projects/forwheels_1.jpg']
+            }
+        ];
+
+        /* ================= PRELOADER & HERO INTRO ================= */
+        const pre = $('.preloader');
+        const heroNameEl = $('#heroName');
+        const heroParents = splitChars(heroNameEl);
+        const flipInners = $$('.in', heroNameEl);
+        const preChars = splitChars($('.pre-name'), true);
+
+        if (RM) {
+            pre.remove();
+        } else {
+            gsap.set(heroParents, { yPercent: 120 });
+            gsap.set('.hero-top span, .hero-overline, .hero-role-title, .hero-tags-pill', { y: 20, opacity: 0 });
+            gsap.set('.hero-fig .img-reveal', { clipPath: 'inset(100% 0 0 0)' });
+            gsap.set('.hero-fig img', { scale: 1.25 });
+            gsap.set('.hero-foot > *', { y: 20, opacity: 0 });
+            lenis && lenis.stop();
+
+            const counter = { v: 0 }, countEl = $('.pre-count');
+            const intro = new gsap.timeline({ paused: true })
+                .to(heroParents, { yPercent: 0, duration: 1.0, ease: 'expo.out', stagger: .05 }, 0)
+                .to('.hero-top span, .hero-overline, .hero-role-title, .hero-tags-pill', { y: 0, opacity: 1, duration: .75, ease: 'power3', stagger: .07 }, .2)
+                .to('.hero-fig .img-reveal', { clipPath: 'inset(0% 0 0 0)', duration: 1.05, ease: 'expo.inOut' }, .25)
+                .to('.hero-fig img', { scale: 1, duration: 1.2, ease: 'expo.out' }, .45)
+                .to('.hero-foot > *', { y: 0, opacity: 1, duration: .75, ease: 'power3', stagger: .08 }, .5);
+
+            gsap.timeline()
+                .to(preChars, { yPercent: 0, duration: .85, ease: 'expo.out', stagger: .06 }, .1)
+                .fromTo('.pre-name .ch', { yPercent: 120 }, { yPercent: 0, duration: .85, ease: 'expo.out', stagger: .06 }, .1)
+                .to(counter, {
+                    v: 100, duration: 1.6, ease: 'power2.inOut',
+                    onUpdate: () => countEl.textContent = String(Math.round(counter.v)).padStart(3, '0')
+                }, 0)
+                .to('.pre-bar span', { scaleX: 1, duration: 1.6, ease: 'power2.inOut' }, 0)
+                .to(pre, { yPercent: -100, duration: .85, ease: 'expo.inOut', onStart: () => intro.play() }, 1.8)
+                .add(() => { pre.remove(); lenis && lenis.start(); }, 2.3);
+        }
+
+        /* Hero Name Flip */
+        let nameFlipped = false, nameAnimating = false;
+        function flipHeroName() {
+            if (nameAnimating) return;
+            nameAnimating = true;
+            nameFlipped = !nameFlipped;
+            const target = nameFlipped ? 'ANTONY' : 'JOHNS';
+            gsap.to(flipInners, {
+                rotateX: -90, duration: .25, ease: 'power2.in', stagger: .04,
+                onComplete() {
+                    heroNameEl.innerHTML = '';
+                    [...target].forEach(c => {
+                        const w = document.createElement('span'); w.className = 'ch';
+                        const i = document.createElement('span'); i.className = 'in'; i.textContent = c;
+                        w.appendChild(i); heroNameEl.appendChild(w);
+                    });
+                    const newInners = $$('.in', heroNameEl);
+                    gsap.fromTo(newInners, { rotateX: 90 }, {
+                        rotateX: 0, duration: .3, ease: 'power2.out', stagger: .04,
+                        onComplete: () => nameAnimating = false
+                    });
+                }
+            });
+        }
+        heroNameEl.addEventListener('click', flipHeroName);
+
+        /* ================= CURSOR ================= */
+        if (FINE) {
+            document.documentElement.classList.add('has-cursor');
+            const dot = $('.cursor-dot'), ring = $('.cursor-ring'), view = $('.cursor-view');
+            gsap.set([dot, ring, view], { xPercent: -50, yPercent: -50 });
+            const dx = gsap.quickTo(dot, 'x', { duration: .12, ease: 'power2' }), dy = gsap.quickTo(dot, 'y', { duration: .12, ease: 'power2' });
+            const rx = gsap.quickTo(ring, 'x', { duration: .45, ease: 'power3' }), ry = gsap.quickTo(ring, 'y', { duration: .45, ease: 'power3' });
+            const vx = gsap.quickTo(view, 'x', { duration: .5, ease: 'power3' }), vy = gsap.quickTo(view, 'y', { duration: .5, ease: 'power3' });
+            
+            window.addEventListener('mousemove', e => {
+                dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); vx(e.clientX); vy(e.clientY);
+            });
+            document.addEventListener('mouseover', e => {
+                if (e.target.closest('[data-cursor="view"]')) {
+                    gsap.to(view, { scale: 1, duration: .35, ease: 'back.out(1.6)' });
+                    gsap.to(ring, { scale: 0, duration: .25 }); gsap.to(dot, { scale: 0, duration: .25 });
+                } else if (e.target.closest('a,button,.work-row,.acc-head,.exp-card,.bento-card')) {
+                    gsap.to(ring, { scale: 1.6, duration: .35, ease: 'power3' });
+                }
+            });
+            document.addEventListener('mouseout', e => {
+                if (e.target.closest('[data-cursor="view"]')) {
+                    gsap.to(view, { scale: 0, duration: .25 });
+                    gsap.to(ring, { scale: 1, duration: .35 }); gsap.to(dot, { scale: 1, duration: .35 });
+                } else if (e.target.closest('a,button,.work-row,.acc-head,.exp-card,.bento-card')) {
+                    gsap.to(ring, { scale: 1, duration: .35 });
+                }
+            });
+        }
+
+        /* ================= MARQUEE TICKER ================= */
+        const MARQUEE_ITEMS = [
+            'Shopify Account-to-Live Architect',
+            '12,000+ Products Managed',
+            'Full-Stack Python (Django/FastAPI)',
+            'AI Asset Intelligence',
+            'Ejari Contract Tracker',
+            'Selenium & Appium QA Automation',
+            'Staff In-House Training',
+            'Microsoft 365 & Azure AD',
+            'Multi-Branch POS Operations'
+        ];
+        const star = '<svg class="mq-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>';
+        const chunkHtml = `<div class="mq-chunk">${MARQUEE_ITEMS.map(i => `<span class="mq-item">${i}</span>${star}`).join('')}</div>`;
+        const mqTrack = $('.marquee-track');
+        mqTrack.innerHTML = chunkHtml + chunkHtml;
+        if (!RM) {
+            const mqTween = gsap.to(mqTrack, { xPercent: -50, repeat: -1, duration: 26, ease: 'none' });
+            let speed = 1;
+            gsap.ticker.add(() => {
+                const v = lenis ? lenis.velocity : 0;
+                speed += (1 + Math.min(Math.abs(v) / 80, 4) - speed) * .08;
+                mqTween.timeScale(speed);
+            });
+        }
+
+        /* ================= SCROLL REVEALS ================= */
+        if (!RM) {
+            $$('[data-reveal]').forEach(el => {
+                gsap.fromTo(el, { y: 32, opacity: 0 }, {
+                    y: 0, opacity: 1, duration: .9, ease: 'power3',
+                    scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+                });
+            });
+            $$('[data-line]').forEach(el => {
+                gsap.to(el, {
+                    scaleX: 1, duration: 1.1, ease: 'expo.out',
+                    scrollTrigger: { trigger: el, start: 'top 92%', once: true }
+                });
+            });
+            $$('[data-words]').forEach(el => {
+                const words = splitWords(el);
+                gsap.fromTo(words, { opacity: .18 }, {
+                    opacity: 1, stagger: .04, ease: 'none',
+                    scrollTrigger: { trigger: el, start: 'top 82%', end: 'top 35%', scrub: .4 }
+                });
+            });
+            $$('.work-row').forEach(row => {
+                gsap.fromTo(row, { y: 36, opacity: 0 }, {
+                    y: 0, opacity: 1, duration: .85, ease: 'power3',
+                    scrollTrigger: { trigger: row, start: 'top 92%', once: true }
+                });
+            });
+            $$('.bento-card').forEach(card => {
+                gsap.fromTo(card, { y: 35, opacity: 0 }, {
+                    y: 0, opacity: 1, duration: .85, ease: 'power3',
+                    scrollTrigger: { trigger: card, start: 'top 90%', once: true }
+                });
+            });
+
+            /* Header hide on scroll down */
+            const headY = gsap.quickTo('.site-head', 'y', { duration: .4, ease: 'power3' });
+            let lastY = 0;
+            const onScroll = (y) => {
+                if (menuOpen) return headY(0);
+                headY(y > lastY && y > 140 ? -110 : 0);
+                lastY = y;
+            };
+            lenis ? lenis.on('scroll', e => onScroll(e.scroll))
+                  : window.addEventListener('scroll', () => onScroll(window.scrollY), { passive: true });
+        }
+
+        /* Number counters */
+        $$('[data-count]').forEach(el => {
+            const end = +el.dataset.count, pad = +el.dataset.pad || 0;
+            if (RM) { el.textContent = String(end).padStart(pad, '0'); return; }
+            const o = { v: 0 };
+            ScrollTrigger.create({
+                trigger: el, start: 'top 90%', once: true, onEnter: () => {
+                    gsap.to(o, {
+                        v: end, duration: 1.5, ease: 'power2.out',
+                        onUpdate: () => el.textContent = String(Math.round(o.v)).padStart(pad, '0')
+                    });
+                }
+            });
+        });
+
+        /* ================= FILTER BAR ================= */
+        $$('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                $$('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const cat = btn.dataset.filter;
+                $$('.work-row').forEach(row => {
+                    if (cat === 'all' || row.dataset.category === cat) {
+                        gsap.to(row, { display: 'grid', opacity: 1, duration: .3 });
+                    } else {
+                        gsap.to(row, { opacity: 0, duration: .2, onComplete: () => row.style.display = 'none' });
+                    }
+                });
+                setTimeout(() => ScrollTrigger.refresh(), 350);
+            });
+        });
+
+        /* ================= FLOATING PREVIEWS ================= */
+        const wp = $('.work-preview'), wpImgs = $$('.work-preview img'), wpCap = $('.wp-cap');
+        if (FINE && !RM) {
+            gsap.set(wp, { xPercent: -50, yPercent: -50, scale: .8, autoAlpha: 0 });
+            const wx = gsap.quickTo(wp, 'x', { duration: .5, ease: 'power3' });
+            const wy = gsap.quickTo(wp, 'y', { duration: .5, ease: 'power3' });
+            const wr = gsap.quickTo(wp, 'rotation', { duration: .55, ease: 'power3' });
+            let lx = 0;
+            window.addEventListener('mousemove', e => {
+                wx(e.clientX); wy(e.clientY);
+                wr(gsap.utils.clamp(-10, 10, (e.clientX - lx) * .3)); lx = e.clientX;
+            });
+            $$('.work-row').forEach(row => {
+                row.addEventListener('mouseenter', () => {
+                    const i = +row.dataset.index;
+                    wpImgs.forEach((im, k) => im.classList.toggle('active', k === i));
+                    wpCap.textContent = `${PROJECTS[i].title} — ${PROJECTS[i].year}`;
+                    gsap.to(wp, { autoAlpha: 1, scale: 1, duration: .4, ease: 'power3' });
+                });
+                row.addEventListener('mouseleave', () => {
+                    gsap.to(wp, { autoAlpha: 0, scale: .8, duration: .3, ease: 'power3' });
+                });
+            });
+        }
+
+        /* ================= MODAL DIALOG ================= */
+        const pmodal = $('#pmodal'), pmSheet = $('.pmodal-sheet'), pmScroll = $('#pmScroll');
+        let pmIdx = 0, pmOpen = false;
+
+        function populateModal(i) {
+            pmIdx = i; const p = PROJECTS[i];
+            const idxStr = `0${i + 1} / 0${PROJECTS.length}`;
+            
+            // Update modal text elements
+            $$('.pm-index', pmodal).forEach(el => el.textContent = idxStr);
+            $('.pm-title').textContent = p.title;
+            $('.pm-cat').textContent = p.cat;
+            $('.pm-client').textContent = p.client;
+            $('.pm-role').textContent = p.role;
+            $('.pm-year').textContent = p.year;
+            $('.pm-stack').textContent = p.stack;
+            
+            // Topbar elements
+            const topIndex = $('#pmTopIndex'); if (topIndex) topIndex.textContent = idxStr;
+            const topTitle = $('#pmTopTitle'); if (topTitle) topTitle.textContent = p.title;
+
+            // Media
+            $('.pm-img1').src = p.imgs[0];
+            $('.pm-img2').src = p.imgs[1];
+            $('.pm-img3').src = p.imgs[2];
+
+            $('#pmCap1').textContent = p.cap1 || 'fig. a — Storefront & Identity';
+            $('#pmCap2').textContent = p.cap2 || 'fig. b — Catalog & Collections';
+
+            $('.pm-p1').innerHTML = p.p1;
+
+            // Injected Highlights List
+            const hlEl = $('#pmHighlights');
+            hlEl.innerHTML = '';
+            if (p.highlights && p.highlights.length) {
+                p.highlights.forEach(h => {
+                    const li = document.createElement('li');
+                    li.innerHTML = h;
+                    hlEl.appendChild(li);
+                });
+            }
+
+            const liveBtn = $('#pmLiveBtn');
+            const topLiveBtn = $('#pmTopLiveBtn');
+            if (p.url && p.url !== '#') {
+                if (liveBtn) { liveBtn.style.display = 'inline-flex'; liveBtn.href = p.url; liveBtn.textContent = `Visit ${p.client} ↗`; }
+                if (topLiveBtn) { topLiveBtn.style.display = 'inline-flex'; topLiveBtn.href = p.url; }
+            } else {
+                if (liveBtn) liveBtn.style.display = 'none';
+                if (topLiveBtn) topLiveBtn.style.display = 'none';
+            }
+
+            const nextP = PROJECTS[(i + 1) % PROJECTS.length];
+            $('.pm-next-title').textContent = nextP.title;
+        }
+
+        function openModal(i) {
+            populateModal(i);
+            pmOpen = true;
+            pmodal.classList.add('on');
+            pmodal.setAttribute('aria-hidden', 'false');
+            lenis && lenis.stop();
+            document.body.style.overflow = 'hidden';
+            
+            // Reset cursor view bubble if active
+            const viewCur = $('.cursor-view');
+            if (viewCur) gsap.to(viewCur, { scale: 0, duration: 0.15 });
+
+            pmScroll.scrollTop = 0;
+        }
+
+        function closeModal() {
+            if (!pmOpen) return;
+            pmOpen = false;
+            pmodal.classList.remove('on');
+            pmodal.setAttribute('aria-hidden', 'true');
+            lenis && lenis.start();
+            document.body.style.overflow = '';
+        }
+
+        $$('.work-row').forEach(row => {
+            row.addEventListener('click', () => openModal(+row.dataset.index));
+            row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(+row.dataset.index); } });
+        });
+        $$('[data-close]', pmodal).forEach(el => el.addEventListener('click', closeModal));
+        $('#pmNext').addEventListener('click', () => {
+            const next = (pmIdx + 1) % PROJECTS.length;
+            gsap.to(pmScroll, {
+                opacity: 0, y: -20, duration: .25, ease: 'power2.in', onComplete() {
+                    populateModal(next); pmScroll.scrollTop = 0;
+                    gsap.fromTo(pmScroll, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .5, ease: 'power3' });
+                }
+            });
+        });
+        window.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { closeModal(); if (menuOpen) toggleMenu(false); }
+        });
+
+        /* ================= ACCORDION ================= */
+        const accItems = $$('.acc-item');
+        function setAccordionBody(item, open, animate = true) {
+            const body = $('.acc-body', item);
+            gsap.to(body, { height: open ? 'auto' : 0, duration: animate ? .45 : 0, ease: 'power3.inOut' });
+            $('.acc-head', item).setAttribute('aria-expanded', open);
+        }
+        accItems.forEach(item => {
+            setAccordionBody(item, item.classList.contains('open'), false);
+            $('.acc-head', item).addEventListener('click', () => {
+                const wasOpen = item.classList.contains('open');
+                accItems.forEach(i => { i.classList.remove('open'); setAccordionBody(i, false); });
+                if (!wasOpen) { item.classList.add('open'); setAccordionBody(item, true); }
+                setTimeout(() => ScrollTrigger.refresh(), 500);
+            });
+        });
+
+        /* ================= MENU TOGGLE ================= */
+        let menuOpen = false, pendingScroll = null;
+        const menuBtn = $('#menuBtn'), overlay = $('.menu-overlay');
+        const mInners = $$('.m-link .in'), mSide = $$('.menu-side > div');
+        if (!RM) { gsap.set(overlay, { yPercent: -100 }); gsap.set(mInners, { yPercent: 130 }); gsap.set(mSide, { y: 20, opacity: 0 }); }
+        else { overlay.style.visibility = 'visible'; overlay.style.transform = 'none'; }
+        
+        const menuTl = gsap.timeline({ paused: true })
+            .to(overlay, { yPercent: 0, duration: .65, ease: 'expo.inOut', onStart: () => overlay.style.visibility = 'visible' })
+            .to(mInners, { yPercent: 0, duration: .6, ease: 'power3', stagger: .04 }, '-=.25')
+            .to(mSide, { y: 0, opacity: 1, duration: .4, stagger: .05 }, '-=.4');
+
+        function toggleMenu(force) {
+            menuOpen = force ?? !menuOpen;
+            menuBtn.classList.toggle('open', menuOpen);
+            $('.menu-txt', menuBtn).textContent = menuOpen ? 'Close' : 'Menu';
+            overlay.setAttribute('aria-hidden', String(!menuOpen));
+            if (menuOpen) { menuTl.timeScale(1).play(); lenis && lenis.stop(); }
+            else {
+                menuTl.timeScale(1.5).reverse();
+                lenis && lenis.start();
+                if (pendingScroll) { const t = pendingScroll; pendingScroll = null; setTimeout(() => scrollToTarget(t), 350); }
+            }
+        }
+        menuBtn.addEventListener('click', () => toggleMenu());
+        $$('.m-link').forEach(l => l.addEventListener('click', e => {
+            e.preventDefault(); pendingScroll = $(l.getAttribute('href')); toggleMenu(false);
+        }));
+        $$('[data-nav]').forEach(l => l.addEventListener('click', e => {
+            e.preventDefault(); scrollToTarget($(l.getAttribute('href')));
+        }));
+
+        /* ================= CLOCK & NOTIFICATIONS ================= */
+        function updateClock() {
+            const timeStr = new Intl.DateTimeFormat('en-GB', {
+                hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Dubai'
+            }).format(new Date());
+            $$('.js-clock').forEach(e => e.textContent = timeStr);
+        }
+        updateClock(); setInterval(updateClock, 1000);
+
+        const toast = $('#toast'); let toastTl = null;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toastTl && toastTl.kill();
+            toastTl = gsap.timeline()
+                .fromTo(toast, { yPercent: 200 }, { yPercent: 0, duration: .4, ease: 'back.out(1.6)' })
+                .to(toast, { yPercent: 200, duration: .3, ease: 'power2.in', delay: 2.2 });
+        }
+        $$('.js-copy').forEach(b => b.addEventListener('click', () => {
+            const val = b.dataset.copy;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(val).then(() => showToast(`Copied to clipboard: ${val}`));
+            } else {
+                showToast(`Copied: ${val}`);
+            }
+        }));
+        $('#toTop').addEventListener('click', () => scrollToTarget(0));
+
+        window.addEventListener('load', () => ScrollTrigger.refresh());
+    </script>
+</body>
+
+</html>
